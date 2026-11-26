@@ -1,0 +1,36 @@
+[package]
+name = "taskr"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Axum is the web framework itself: it handles routing URLs to our code
+# and turning what we return into an HTTP response.
+axum = "0.8"
+axum-extra= { version = "0.12", features = ["cookie"] }
+time = "0.3"
+
+# Tokio is the async runtime. Rust doesn't ship with one built in.
+# Async code describes work that can pause and resume; the runtime is the
+# thing that actually schedules and runs it. "full" turns on everything,
+# which is the easy choice while learning.
+tokio = { version = "1", features = ["full"] }
+
+# Serde is Rust's serialization library: it converts Rust structs to JSON
+# and JSON back into Rust structs. "derive" lets us tag a struct with one
+# line instead of writing that conversion code by hand.
+serde = { version = "1", features = ["derive"] }
+
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "migrate", "macros", "uuid"] }
+
+dotenvy = "0.15"
+
+serde_json = "1"
+
+tower-http = { version="0.7", features = ["trace"]}
+
+tracing = "0.1"
+
+tracing-subscriber = { version="0.3", features = ["env-filter"]}
+
+uuid = { version="1", features =["v4"]}
